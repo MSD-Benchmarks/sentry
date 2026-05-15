@@ -1,4 +1,3 @@
-from sentry import features
 from sentry.constants import ObjectStatus
 from sentry.deletions.base import BaseRelation, ModelDeletionTask, ModelRelation
 from sentry.integrations.models.organization_integration import OrganizationIntegration
@@ -33,8 +32,7 @@ class OrganizationIntegrationDeletionTask(ModelDeletionTask[OrganizationIntegrat
 
             organization = organization_service.get(id=instance.organization_id)
 
-            if organization and features.has("organizations:update-action-status", organization):
-                # Disable all actions for the organization integration
+            if organization:
                 action_service.update_action_status_for_organization_integration(
                     organization_id=instance.organization_id,
                     integration_id=instance.integration_id,

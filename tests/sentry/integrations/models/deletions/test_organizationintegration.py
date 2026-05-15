@@ -13,7 +13,6 @@ from sentry.notifications.models.notificationaction import ActionTarget
 from sentry.seer.models.project_repository import SeerProjectRepository
 from sentry.silo.base import SiloMode
 from sentry.testutils.cases import TransactionTestCase
-from sentry.testutils.helpers.features import with_feature
 from sentry.testutils.hybrid_cloud import HybridCloudTestMixin
 from sentry.testutils.outbox import outbox_runner
 from sentry.testutils.silo import assume_test_silo_mode, control_silo_test
@@ -190,7 +189,6 @@ class DeleteOrganizationIntegrationTest(TransactionTestCase, HybridCloudTestMixi
             )
             assert other_project.get_option("sentry:seer_automation_handoff_point") == "root_cause"
 
-    @with_feature("organizations:update-action-status")
     def test_actions_disabled_on_integration_delete(self) -> None:
         """Test that actions are actually disabled when organization integration is deleted."""
         org = self.create_organization()

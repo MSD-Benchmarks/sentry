@@ -25,7 +25,6 @@ from sentry.silo.base import SiloMode
 from sentry.testutils.asserts import assert_count_of_metric, assert_success_metric
 from sentry.testutils.cases import IntegrationTestCase
 from sentry.testutils.helpers import override_options
-from sentry.testutils.helpers.features import with_feature
 from sentry.testutils.outbox import outbox_runner
 from sentry.testutils.silo import assume_test_silo_mode, assume_test_silo_mode_of, control_silo_test
 from sentry.users.models.identity import Identity
@@ -545,7 +544,6 @@ class FinishPipelineTestCase(IntegrationTestCase):
             mock_record=mock_record, outcome=EventLifecycleOutcome.SUCCESS, outcome_count=1
         )
 
-    @with_feature("organizations:update-action-status")
     def test_enable_actions_called_on_successful_install(self, *args) -> None:
         """Test that actions are enabled when integration is successfully installed."""
         org = self.create_organization()

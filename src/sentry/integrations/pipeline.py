@@ -377,9 +377,6 @@ class IntegrationPipeline(Pipeline[Never, PipelineSessionStore]):
         """
         Enables all disabled actions for the integration.
         """
-        if not features.has("organizations:update-action-status", self.organization):
-            return
-
         action_service.update_action_status_for_organization_integration(
             organization_id=self.organization.id,
             integration_id=self.integration.id,
