@@ -15,7 +15,7 @@ class OrganizationGroupSuspectTagsTestCase(APITestCase, SnubaTestCase):
 
     @property
     def features(self) -> dict[str, bool]:
-        return {"organizations:issues-suspect-tags": True}
+        return {}
 
     def test_get(self) -> None:
         today = datetime.datetime.now(tz=datetime.UTC) - datetime.timedelta(minutes=5)

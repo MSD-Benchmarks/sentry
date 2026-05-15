@@ -3,7 +3,6 @@ from datetime import timedelta
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from sentry import features
 from sentry.api.api_publish_status import ApiPublishStatus
 from sentry.api.base import cell_silo_endpoint
 from sentry.api.helpers.deprecation import deprecated
@@ -22,13 +21,6 @@ class OrganizationGroupSuspectTagsEndpoint(GroupEndpoint):
     @deprecated(CELL_API_DEPRECATION_DATE, url_names=["sentry-api-0-suspect-tags"])
     def get(self, request: Request, group: Group) -> Response:
         """Stats bucketed by time."""
-        if not features.has(
-            "organizations:issues-suspect-tags",
-            group.organization,
-            actor=request.user,
-        ):
-            return Response(status=404)
-
         environments = [e.name for e in get_environments(request, group.organization)]
         group_id = group.id
         organization_id = group.organization.id
