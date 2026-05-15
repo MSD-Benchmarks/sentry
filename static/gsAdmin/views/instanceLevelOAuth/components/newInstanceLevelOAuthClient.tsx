@@ -9,7 +9,6 @@ import {FormModel} from 'sentry/components/forms/model';
 import {Panel} from 'sentry/components/panels/panel';
 import {PanelBody} from 'sentry/components/panels/panelBody';
 import {PanelHeader} from 'sentry/components/panels/panelHeader';
-import {ConfigStore} from 'sentry/stores/configStore';
 import {PermissionSelection} from 'sentry/views/settings/organizationDeveloperSettings/permissionSelection';
 
 import {ClientSecretModal} from './clientSecretModal';
@@ -21,7 +20,6 @@ const fieldProps = {
 } as const;
 
 export function NewInstanceLevelOAuthClient({Body, Header}: ModalRenderProps) {
-  const systemFeatures = ConfigStore.get('features');
   const formModel = new InstanceLevelOAuthClientModel();
 
   return (
@@ -89,34 +87,30 @@ export function NewInstanceLevelOAuthClient({Body, Header}: ModalRenderProps) {
             placeholder="e.g. https://sentry.io/terms/"
             help="URL to client's terms and conditions"
           />
-          {systemFeatures.has('system:scoped-partner-oauth') && (
-            <Fragment>
-              <Panel>
-                <PanelHeader>Permissions</PanelHeader>
-                <PanelBody withPadding>
-                  <PermissionSelection
-                    displaySpecialPermissions={false}
-                    hasContinuousIntegration={false}
-                    permissions={{
-                      Event: 'no-access',
-                      Member: 'no-access',
-                      Organization: 'no-access',
-                      Project: 'no-access',
-                      Release: 'no-access',
-                      Team: 'no-access',
-                    }}
-                    onChange={() => {}}
-                    appPublished={false}
-                  />
-                </PanelBody>
-              </Panel>
-              <CheckboxField
-                label="Requires organization level access"
-                help="If enabled, at the time of installation the user will select only one organization which then the client will have access to."
-                name="requiresOrgLevelAccess"
+          <Panel>
+            <PanelHeader>Permissions</PanelHeader>
+            <PanelBody withPadding>
+              <PermissionSelection
+                displaySpecialPermissions={false}
+                hasContinuousIntegration={false}
+                permissions={{
+                  Event: 'no-access',
+                  Member: 'no-access',
+                  Organization: 'no-access',
+                  Project: 'no-access',
+                  Release: 'no-access',
+                  Team: 'no-access',
+                }}
+                onChange={() => {}}
+                appPublished={false}
               />
-            </Fragment>
-          )}
+            </PanelBody>
+          </Panel>
+          <CheckboxField
+            label="Requires organization level access"
+            help="If enabled, at the time of installation the user will select only one organization which then the client will have access to."
+            name="requiresOrgLevelAccess"
+          />
         </Form>
       </Body>
     </Fragment>
