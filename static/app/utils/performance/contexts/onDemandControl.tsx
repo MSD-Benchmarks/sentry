@@ -11,7 +11,6 @@ import {FlexContainer} from 'sentry/utils/discover/styles';
 import {isOnDemandQueryString} from 'sentry/utils/onDemandMetrics';
 import {hasOnDemandMetricWidgetFeature} from 'sentry/utils/onDemandMetrics/features';
 import {useNavigate} from 'sentry/utils/useNavigate';
-import {useOrganization} from 'sentry/utils/useOrganization';
 import type {Widget} from 'sentry/views/dashboards/types';
 import {WidgetType} from 'sentry/views/dashboards/types';
 
@@ -139,7 +138,6 @@ export const shouldUseOnDemandMetrics = (
 
 export function ToggleOnDemand() {
   const theme = useTheme();
-  const org = useOrganization();
   const onDemand = useOnDemandControl();
 
   if (!onDemand) {
@@ -149,10 +147,6 @@ export function ToggleOnDemand() {
   const toggle = () => {
     onDemand.setForceOnDemand(!onDemand.forceOnDemand);
   };
-
-  if (!org.features.includes('on-demand-metrics-extraction-experimental')) {
-    return null;
-  }
 
   return (
     <FlexContainer
