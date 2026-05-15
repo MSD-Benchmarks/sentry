@@ -366,10 +366,7 @@ export function ProjectPerformance() {
         getData: getRetentionPrioritiesData,
       },
     ];
-    if (
-      hasDynamicSamplingCustomFeature(organization) &&
-      organization.features.includes('dynamic-sampling-minimum-sample-rate')
-    ) {
+    if (hasDynamicSamplingCustomFeature(organization)) {
       fields.push({
         name: 'minimumSampleRate',
         type: 'boolean' as const,
