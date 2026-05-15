@@ -304,21 +304,19 @@ export function Controls({
                 }}
               />
             </Tooltip>
-            <Feature features="dashboards-import">
-              <Tooltip title={t('Export Dashboard')}>
-                <Button
-                  data-test-id="dashboard-export"
-                  aria-label={t('export-dashboard')}
-                  onClick={e => {
-                    e.preventDefault();
-                    exportDashboard();
-                  }}
-                  icon={<IconDownload />}
-                  variant="secondary"
-                  size="sm"
-                />
-              </Tooltip>
-            </Feature>
+            <Tooltip title={t('Export Dashboard')}>
+              <Button
+                data-test-id="dashboard-export"
+                aria-label={t('export-dashboard')}
+                onClick={e => {
+                  e.preventDefault();
+                  exportDashboard();
+                }}
+                icon={<IconDownload />}
+                variant="secondary"
+                size="sm"
+              />
+            </Tooltip>
             {hasPageFrameFeature &&
               hasFeature &&
               (isPrebuiltDashboard ? (

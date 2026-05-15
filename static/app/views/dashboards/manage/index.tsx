@@ -607,21 +607,19 @@ function ManageDashboards() {
                   {hasPageFrameFeature ? (
                     <Fragment>
                       <TopBar.Slot name="actions">
-                        <Feature features="dashboards-import">
-                          <Button
-                            onClick={() => {
-                              openImportDashboardFromFileModal({
-                                organization,
-                                api,
-                                location,
-                              });
-                            }}
-                            variant="primary"
-                            icon={<IconAdd />}
-                          >
-                            {t('Import Dashboard from JSON')}
-                          </Button>
-                        </Feature>
+                        <Button
+                          onClick={() => {
+                            openImportDashboardFromFileModal({
+                              organization,
+                              api,
+                              location,
+                            });
+                          }}
+                          variant="primary"
+                          icon={<IconAdd />}
+                        >
+                          {t('Import Dashboard from JSON')}
+                        </Button>
                       </TopBar.Slot>
                       <TopBar.Slot name="feedback">
                         <FeedbackButton
@@ -717,22 +715,20 @@ function ManageDashboards() {
                             )
                           }
                         </Feature>
-                        <Feature features="dashboards-import">
-                          <Button
-                            onClick={() => {
-                              openImportDashboardFromFileModal({
-                                organization,
-                                api,
-                                location,
-                              });
-                            }}
-                            size="sm"
-                            variant="primary"
-                            icon={<IconAdd />}
-                          >
-                            {t('Import Dashboard from JSON')}
-                          </Button>
-                        </Feature>
+                        <Button
+                          onClick={() => {
+                            openImportDashboardFromFileModal({
+                              organization,
+                              api,
+                              location,
+                            });
+                          }}
+                          size="sm"
+                          variant="primary"
+                          icon={<IconAdd />}
+                        >
+                          {t('Import Dashboard from JSON')}
+                        </Button>
                       </Grid>
                     </Layout.HeaderActions>
                   )}
