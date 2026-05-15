@@ -15,7 +15,7 @@ class OrganizationSpansFieldsStatsEndpointTest(BaseSpansTestCase, APITestCase):
 
     def do_request(self, query=None, features=None, **kwargs):
         if features is None:
-            features = ["organizations:performance-spans-fields-stats"]
+            features = []
 
         if query and "type" not in query.keys():
             query["type"] = "string"
